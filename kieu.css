@@ -68,6 +68,9 @@ a { color: inherit; }
 /* quán Láng Hạ */
 .lang-ha { padding: clamp(64px, 7vw, 104px) 0; }
 .lang-ha figure { max-width: 520px; }
+.lang-ha .video-lang-ha { max-width: none; margin-top: clamp(40px, 5vw, 72px); }
+.video-lang-ha video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #1a1512; }
+.video-lang-ha figcaption { font-size: 13px; color: #6b5f55; margin-top: 10px; }
 .buoc { list-style: none; counter-reset: b; padding: 0; margin: 24px 0 0; }
 .buoc li { counter-increment: b; display: grid; grid-template-columns: 36px 1fr; padding: 11px 0; border-top: 1px solid var(--ke); }
 .buoc li::before { content: counter(b); font: 400 20px/1.35 var(--serif); }
