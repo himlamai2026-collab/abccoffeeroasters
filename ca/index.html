@@ -33,10 +33,7 @@ h2 { font-size:25px; color:var(--den); margin:28px 0 12px; }
 .ten { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 .ten button { border:2px solid var(--m); background:transparent; color:var(--m); border-radius:12px; padding:14px 0; font-weight:600; transition:transform .15s; }
 .ten button[aria-pressed=true] { background:var(--m); color:#fff; transform:translateY(-3px); }
-.tuan { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-.tuan button { border:1px solid var(--ke); background:transparent; border-radius:12px; padding:10px 12px; text-align:left; font-weight:600; }
-.tuan small { display:block; font-weight:400; font-size:13px; }
-.tuan button[aria-pressed=true] { background:var(--den); border-color:var(--den); color:var(--kem); }
+.tuan { margin:24px 0 0; padding:12px 16px; border-radius:12px; background:var(--den); color:var(--kem); font-weight:600; }
 .huong { margin:0 0 12px; font-size:15px; }
 .cu { border:1px dashed var(--mau); background:transparent; color:var(--mau); border-radius:12px; padding:11px; width:100%; margin-bottom:12px; font-weight:500; }
 .ngay { background:#fff; border-radius:14px; padding:14px; margin-bottom:10px; }
@@ -89,8 +86,7 @@ h2 { font-size:25px; color:var(--den); margin:28px 0 12px; }
 <main>
   <h2>Bạn là ai?</h2>
   <div class="ten" id="ten"></div>
-  <h2>Tuần nào?</h2>
-  <div class="tuan" id="tuan"></div>
+  <p class="tuan" id="tuan"></p>
   <h2>Giờ bạn đi làm được</h2>
   <p class="huong">Chạm cả buổi, hoặc chạm từng giờ. Ô 7h là từ 7h đến 8h. Ngày để trống là nghỉ.</p>
   <button class="cu" id="cu" type="button" hidden>Điền giống lần trước</button>
@@ -127,12 +123,13 @@ const tao = (the, chu, cha) => { const e = document.createElement(the); if (the 
 const nho = { doc(k) { try { return localStorage.getItem(k); } catch { return null; } }, ghi(k, v) { try { localStorage.setItem(k, v); } catch {} } };
 
 const chon = NGAY.map(() => new Set());
-let ten = null, tuan = 1;
+let ten = null;
 const homNay = new Date();
-const thu2 = [0, 1].map((n) => new Date(homNay.getFullYear(), homNay.getMonth(), homNay.getDate() - (homNay.getDay() + 6) % 7 + n * 7));
+// Luôn là tuần sau, tự đổi mỗi thứ 2.
+const thu2 = new Date(homNay.getFullYear(), homNay.getMonth(), homNay.getDate() - (homNay.getDay() + 6) % 7 + 7);
 const cong = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const dm = (d) => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
-const nhanTuan = (i) => dm(thu2[i]) + ' – ' + dm(cong(thu2[i], 6));
+const nhanTuan = dm(thu2) + ' – ' + dm(cong(thu2, 6));
 
 function khoang(s) {
   const ra = [];
@@ -146,12 +143,7 @@ const nutTen = Object.entries(NGUOI).map(([t, m]) => {
   b.onclick = () => { ten = t; nho.ghi('ca-ten', t); ve(); };
   return [t, b];
 });
-const nutTuan = [0, 1].map((i) => {
-  const b = tao('button', i ? 'Tuần sau' : 'Tuần này', $('tuan'));
-  tao('small', nhanTuan(i), b);
-  b.onclick = () => { tuan = i; ve(); };
-  return b;
-});
+$('tuan').textContent = 'Tuần sau: ' + nhanTuan;
 const the = NGAY.map((n, d) => {
   const o = tao('section', '', $('ngay')); o.className = 'ngay'; o.setAttribute('aria-label', n);
   const dau = tao('header', '', o), trai = tao('div', '', dau);
@@ -180,9 +172,8 @@ const bat = (b, co) => b.setAttribute('aria-pressed', co);
 function ve() {
   document.documentElement.style.setProperty('--mau', NGUOI[ten] || '#851e33');
   nutTen.forEach(([t, b]) => bat(b, t === ten));
-  nutTuan.forEach((b, i) => bat(b, i === tuan));
   the.forEach((x, d) => {
-    x.ngay.textContent = dm(cong(thu2[tuan], d));
+    x.ngay.textContent = dm(cong(thu2, d));
     x.ra.textContent = khoang(chon[d]) || 'Nghỉ';
     x.o.classList.toggle('co', chon[d].size > 0);
     x.buoi.forEach(([b, du]) => bat(b, du()));
@@ -208,7 +199,7 @@ $('gui').onclick = async () => {
   p.set(O_TEN, ten);
   // Gửi qua ô "Mục khác" của form để không phải thêm tuần mới bằng tay.
   p.set(O_TUAN, '__other_option__');
-  p.set(O_TUAN + '.other_option_response', nhanTuan(tuan));
+  p.set(O_TUAN + '.other_option_response', nhanTuan);
   chon.forEach((x, d) => p.set('entry.' + O_NGAY[d], khoang(x) || 'nghỉ'));
   $('gui').disabled = true; $('gui').textContent = 'Đang gửi…';
   try {
@@ -221,7 +212,7 @@ $('gui').onclick = async () => {
 
 function xong() {
   $('xong-ten').textContent = `Đã gửi, cảm ơn ${ten}!`;
-  $('xong-tuan').textContent = 'Tuần ' + nhanTuan(tuan) + ', ' + $('tong').textContent;
+  $('xong-tuan').textContent = 'Tuần ' + nhanTuan + ', ' + $('tong').textContent;
   $('xong-ds').replaceChildren();
   NGAY.forEach((n, d) => { const li = tao('li', '', $('xong-ds')); tao('b', n, li); tao('span', khoang(chon[d]) || 'Nghỉ', li); });
   $('xong').hidden = false; $('xong').scrollTop = 0; $('xong-ten').focus();
