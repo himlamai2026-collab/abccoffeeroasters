@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký ca · ABC Láng Hạ</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#851e33">
+<link rel="icon" href="../hinh/logo-vuong-96.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+:root { --kem:#f7f2eb; --the:#ebe5dc; --do:#851e33; --den:#1a1512; --chu:#39322c; --xam:#6a6057; --ke:rgba(26,21,18,.16); --mau:#851e33; --serif:"Newsreader","Times New Roman",serif; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; background:var(--kem); color:var(--chu); font:400 16px/1.5 "Be Vietnam Pro",system-ui,sans-serif; padding-bottom:112px; }
+button { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+:focus-visible { outline:2px solid var(--den); outline-offset:2px; }
+h1,h2 { font-family:var(--serif); font-weight:400; margin:0; line-height:1.15; text-wrap:balance; }
+main, .dau > div { max-width:560px; margin:0 auto; padding:0 16px; }
+.dau { background:var(--do); color:var(--kem); padding:20px 0 26px; }
+.dau > div { display:grid; grid-template-columns:1fr 84px; align-items:end; column-gap:16px; }
+.dau img { width:128px; display:block; margin-bottom:20px; grid-column:1/-1; }
+.dau h1 { font-size:34px; }
+.dau p { margin:8px 0 0; font-size:15px; }
+.ly { width:84px; display:block; }
+.ly .ca-phe { transition:transform .5s cubic-bezier(.3,1.3,.5,1); }
+.ly .khoi { opacity:0; transition:opacity .5s; }
+.ly.day .khoi { opacity:.8; animation:bay 2.6s ease-in-out infinite; }
+@keyframes bay { 50% { transform:translateY(-3px); } }
+h2 { font-size:25px; color:var(--den); margin:28px 0 12px; }
+.ten { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.ten button { border:2px solid var(--m); background:transparent; color:var(--m); border-radius:12px; padding:14px 0; font-weight:600; transition:transform .15s; }
+.ten button[aria-pressed=true] { background:var(--m); color:#fff; transform:translateY(-3px); }
+.tuan { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.tuan button { border:1px solid var(--ke); background:transparent; border-radius:12px; padding:10px 12px; text-align:left; font-weight:600; }
+.tuan small { display:block; font-weight:400; font-size:13px; }
+.tuan button[aria-pressed=true] { background:var(--den); border-color:var(--den); color:var(--kem); }
+.huong { margin:0 0 12px; font-size:15px; }
+.cu { border:1px dashed var(--mau); background:transparent; color:var(--mau); border-radius:12px; padding:11px; width:100%; margin-bottom:12px; font-weight:500; }
+.ngay { background:#fff; border-radius:14px; padding:14px; margin-bottom:10px; }
+.ngay header { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:10px; }
+.ngay header b { color:var(--den); }
+.ngay header span { color:var(--xam); font-size:14px; }
+.ngay output { font-size:14px; color:var(--xam); text-align:right; }
+.ngay.co output { color:var(--mau); font-weight:600; }
+.nhanh { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:8px; }
+.nhanh button { border:0; background:var(--the); border-radius:9px; padding:7px 0; font-size:14px; font-weight:500; line-height:1.3; }
+.nhanh small { display:block; font-size:12px; font-weight:400; }
+.nhanh button[aria-pressed=true] { background:var(--mau); color:#fff; }
+.gio { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+.gio button { border:0; background:var(--kem); border-radius:7px; height:40px; padding:0; font-size:13px; font-variant-numeric:tabular-nums; transition:background .15s; }
+.gio button[aria-pressed=true] { background:var(--mau); color:#fff; animation:nay .22s; }
+@keyframes nay { 50% { transform:scale(1.1); } }
+.chan { position:fixed; inset:auto 0 0; background:var(--kem); border-top:1px solid var(--ke); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+.chan > div { max-width:528px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.chan b { display:block; color:var(--den); font-size:19px; line-height:1.2; }
+.chan span { font-size:13px; color:var(--xam); }
+.gui { border:0; background:var(--mau); color:#fff; border-radius:12px; padding:14px 24px; font-weight:600; white-space:nowrap; }
+.gui:disabled { opacity:.5; }
+.loi { max-width:528px; margin:0 auto 8px; color:#a3121f; font-size:14px; font-weight:500; }
+.xong { position:fixed; inset:0; background:var(--mau); color:#fff; overflow:auto; padding:36px 20px; z-index:5; }
+.xong > div { max-width:420px; margin:0 auto; }
+.xong .ly { width:110px; margin-bottom:18px; }
+.xong h2 { color:#fff; font-size:34px; margin:0 0 8px; }
+.xong ul { list-style:none; margin:20px 0; padding:0; }
+.xong li { display:flex; justify-content:space-between; gap:16px; padding:8px 0; border-top:1px solid rgba(255,255,255,.3); }
+.xong li span { text-align:right; }
+.xong button { border:1px solid #fff; background:transparent; color:#fff; border-radius:12px; padding:12px 20px; font-weight:600; }
+.hat { position:fixed; top:-30px; width:13px; height:19px; border-radius:50%; background:linear-gradient(100deg,#5a3520 44%,#2a160c 45% 54%,#6d432a 55%); animation:roi linear forwards; pointer-events:none; z-index:6; }
+@keyframes roi { to { transform:translateY(110vh) rotate(720deg); } }
+@media (prefers-reduced-motion:reduce) { *, .hat { animation:none !important; transition:none !important; } .hat { display:none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="long"><path d="M12 26h50l-5 46q-1 8-9 8H26q-8 0-9-8z"/></clipPath></defs></svg>
+
+<header class="dau"><div>
+  <img src="../hinh/logo-trang.png" alt="ABCRoasters Coffee">
+  <div><h1>Tuần tới bạn pha ca nào?</h1><p>Quán Láng Hạ, mở 7h–22h. Gửi trước 20h thứ Bảy.</p></div>
+  <svg class="ly" id="ly" viewBox="0 0 84 88" aria-hidden="true">
+    <g class="khoi" fill="none" stroke="#f7f2eb" stroke-width="2.5" stroke-linecap="round"><path d="M28 18q-5-5 0-9t0-8"/><path d="M44 18q-5-5 0-9t0-8"/></g>
+    <g clip-path="url(#long)"><rect x="8" y="24" width="60" height="60" fill="#f7f2eb" opacity=".2"/><rect class="ca-phe" x="8" y="26" width="60" height="60" fill="#d9a066" style="transform:translateY(56px)"/></g>
+    <path d="M12 26h50l-5 46q-1 8-9 8H26q-8 0-9-8zM61 36h7q9 0 9 10t-12 13h-5" fill="none" stroke="#f7f2eb" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+</div></header>
+
+<main>
+  <h2>Bạn là ai?</h2>
+  <div class="ten" id="ten"></div>
+  <h2>Tuần nào?</h2>
+  <div class="tuan" id="tuan"></div>
+  <h2>Giờ bạn đi làm được</h2>
+  <p class="huong">Chạm cả buổi, hoặc chạm từng giờ. Ô 7h là từ 7h đến 8h. Ngày để trống là nghỉ.</p>
+  <button class="cu" id="cu" type="button" hidden>Điền giống lần trước</button>
+  <div id="ngay"></div>
+</main>
+
+<div class="chan">
+  <p class="loi" id="loi" role="alert" hidden></p>
+  <div><div><b id="tong">0 giờ</b><span id="so-ngay">Chưa chọn giờ nào</span></div><button class="gui" id="gui" type="button">Gửi đăng ký</button></div>
+</div>
+
+<section class="xong" id="xong" hidden><div>
+  <svg class="ly day" viewBox="0 0 84 88" aria-hidden="true">
+    <g class="khoi" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M28 18q-5-5 0-9t0-8"/><path d="M44 18q-5-5 0-9t0-8"/></g>
+    <g clip-path="url(#long)"><rect x="8" y="30" width="60" height="60" fill="#d9a066"/></g>
+    <path d="M12 26h50l-5 46q-1 8-9 8H26q-8 0-9-8zM61 36h7q9 0 9 10t-12 13h-5" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <h2 id="xong-ten" tabindex="-1"></h2>
+  <p id="xong-tuan"></p>
+  <ul id="xong-ds"></ul>
+  <p>Đây là giờ bạn đăng ký, lịch chính thức quán gửi vào nhóm. Muốn đổi thì gửi lại, quán lấy lần cuối.</p>
+  <button type="button" id="sua">Sửa lại</button>
+</div></section>
+
+<script>
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSffjWSXMiOsBs1_ianR70_Gq_0lmHT6E_L4uQdG9BLkzBLOuw/formResponse';
+const O_TEN = 'entry.1595494653', O_TUAN = 'entry.1441575268';
+const O_NGAY = [1646273254, 1065960899, 796308966, 1371675422, 1720689855, 1917200331, 1203343946];
+const NGUOI = { 'Đức': '#7b2228', 'Thuận': '#a35f1c', 'Huy': '#2f5a7e', 'Sơn': '#44702f' };
+const NGAY = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
+const BUOI = [['Sáng', 7, 12], ['Chiều', 12, 17], ['Tối', 17, 22], ['Cả ngày', 7, 22]];
+const $ = (id) => document.getElementById(id);
+const tao = (the, chu, cha) => { const e = document.createElement(the); if (the === 'button') e.type = 'button'; e.textContent = chu; cha.append(e); return e; };
+const nho = { doc(k) { try { return localStorage.getItem(k); } catch { return null; } }, ghi(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+const chon = NGAY.map(() => new Set());
+let ten = null, tuan = 1;
+const homNay = new Date();
+const thu2 = [0, 1].map((n) => new Date(homNay.getFullYear(), homNay.getMonth(), homNay.getDate() - (homNay.getDay() + 6) % 7 + n * 7));
+const cong = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const dm = (d) => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+const nhanTuan = (i) => dm(thu2[i]) + ' – ' + dm(cong(thu2[i], 6));
+
+function khoang(s) {
+  const ra = [];
+  for (let h = 7; h < 22; h++) if (s.has(h)) { if (ra.length && ra.at(-1)[1] === h) ra.at(-1)[1]++; else ra.push([h, h + 1]); }
+  return ra.map(([a, b]) => a + 'h-' + b + 'h').join(', ');
+}
+
+const nutTen = Object.entries(NGUOI).map(([t, m]) => {
+  const b = tao('button', t, $('ten'));
+  b.style.setProperty('--m', m);
+  b.onclick = () => { ten = t; nho.ghi('ca-ten', t); ve(); };
+  return [t, b];
+});
+const nutTuan = [0, 1].map((i) => {
+  const b = tao('button', i ? 'Tuần sau' : 'Tuần này', $('tuan'));
+  tao('small', nhanTuan(i), b);
+  b.onclick = () => { tuan = i; ve(); };
+  return b;
+});
+const the = NGAY.map((n, d) => {
+  const o = tao('section', '', $('ngay')); o.className = 'ngay'; o.setAttribute('aria-label', n);
+  const dau = tao('header', '', o), trai = tao('div', '', dau);
+  tao('b', n + ' ', trai);
+  const ngay = tao('span', '', trai), ra = tao('output', '', dau);
+  const nhanh = tao('div', '', o); nhanh.className = 'nhanh';
+  const buoi = BUOI.map(([t, a, z]) => {
+    const b = tao('button', t, nhanh);
+    tao('small', a + '–' + z + 'h', b);
+    const du = () => { for (let h = a; h < z; h++) if (!chon[d].has(h)) return false; return true; };
+    b.onclick = () => { const bo = du(); for (let h = a; h < z; h++) bo ? chon[d].delete(h) : chon[d].add(h); ve(); };
+    return [b, du];
+  });
+  const luoi = tao('div', '', o); luoi.className = 'gio';
+  const gio = [];
+  for (let h = 7; h < 22; h++) {
+    const b = tao('button', h + 'h', luoi);
+    b.setAttribute('aria-label', `${n}, ${h}h đến ${h + 1}h`);
+    b.onclick = () => { chon[d].has(h) ? chon[d].delete(h) : chon[d].add(h); ve(); };
+    gio.push([h, b]);
+  }
+  return { o, ngay, ra, buoi, gio };
+});
+
+const bat = (b, co) => b.setAttribute('aria-pressed', co);
+function ve() {
+  document.documentElement.style.setProperty('--mau', NGUOI[ten] || '#851e33');
+  nutTen.forEach(([t, b]) => bat(b, t === ten));
+  nutTuan.forEach((b, i) => bat(b, i === tuan));
+  the.forEach((x, d) => {
+    x.ngay.textContent = dm(cong(thu2[tuan], d));
+    x.ra.textContent = khoang(chon[d]) || 'Nghỉ';
+    x.o.classList.toggle('co', chon[d].size > 0);
+    x.buoi.forEach(([b, du]) => bat(b, du()));
+    x.gio.forEach(([h, b]) => bat(b, chon[d].has(h)));
+  });
+  const tong = chon.reduce((s, x) => s + x.size, 0), ngay = chon.filter((x) => x.size).length;
+  $('tong').textContent = tong + ' giờ';
+  $('so-ngay').textContent = tong ? ngay + ' ngày trong tuần' : 'Chưa chọn giờ nào';
+  // Ly đầy ở 40 giờ.
+  document.querySelector('#ly .ca-phe').style.transform = `translateY(${56 - Math.min(1, tong / 40) * 50}px)`;
+  $('ly').classList.toggle('day', tong >= 40);
+  $('cu').hidden = !ten || !nho.doc('ca-' + ten);
+  $('loi').hidden = true;
+}
+
+$('cu').onclick = () => { JSON.parse(nho.doc('ca-' + ten)).forEach((x, d) => { chon[d] = new Set(x); }); ve(); };
+const baoLoi = (s) => { $('loi').textContent = s; $('loi').hidden = false; };
+
+$('gui').onclick = async () => {
+  if (!ten) { baoLoi('Bạn chọn tên trước đã.'); $('ten').scrollIntoView({ block: 'center' }); return; }
+  if (!chon.some((x) => x.size) && !confirm('Bạn chưa chọn giờ nào. Gửi là nghỉ cả tuần?')) return;
+  const p = new URLSearchParams();
+  p.set(O_TEN, ten);
+  // Gửi qua ô "Mục khác" của form để không phải thêm tuần mới bằng tay.
+  p.set(O_TUAN, '__other_option__');
+  p.set(O_TUAN + '.other_option_response', nhanTuan(tuan));
+  chon.forEach((x, d) => p.set('entry.' + O_NGAY[d], khoang(x) || 'nghỉ'));
+  $('gui').disabled = true; $('gui').textContent = 'Đang gửi…';
+  try {
+    await fetch(FORM, { method: 'POST', mode: 'no-cors', body: p });
+    nho.ghi('ca-' + ten, JSON.stringify(chon.map((x) => [...x])));
+    xong();
+  } catch { baoLoi('Chưa gửi được, bạn kiểm tra mạng rồi bấm lại.'); }
+  $('gui').disabled = false; $('gui').textContent = 'Gửi đăng ký';
+};
+
+function xong() {
+  $('xong-ten').textContent = `Đã gửi, cảm ơn ${ten}!`;
+  $('xong-tuan').textContent = 'Tuần ' + nhanTuan(tuan) + ', ' + $('tong').textContent;
+  $('xong-ds').replaceChildren();
+  NGAY.forEach((n, d) => { const li = tao('li', '', $('xong-ds')); tao('b', n, li); tao('span', khoang(chon[d]) || 'Nghỉ', li); });
+  $('xong').hidden = false; $('xong').scrollTop = 0; $('xong-ten').focus();
+  for (let i = 0; i < 36; i++) {
+    const h = tao('i', '', document.body); h.className = 'hat';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = 1.8 + Math.random() * 1.8 + 's';
+    h.style.animationDelay = Math.random() * .7 + 's';
+    setTimeout(() => h.remove(), 4500);
+  }
+}
+$('sua').onclick = () => { $('xong').hidden = true; ve(); };
+
+ten = NGUOI[nho.doc('ca-ten')] ? nho.doc('ca-ten') : null;
+ve();
+</script>
+</body>
+</html>
