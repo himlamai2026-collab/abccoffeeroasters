@@ -30,8 +30,9 @@ main, .dau > div { max-width:560px; margin:0 auto; padding:0 16px; }
 .ly.day .khoi { opacity:.8; animation:bay 2.6s ease-in-out infinite; }
 @keyframes bay { 50% { transform:translateY(-3px); } }
 h2 { font-size:25px; color:var(--den); margin:28px 0 12px; }
-.ten { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.ten { display:grid; grid-template-columns:repeat(6,1fr); gap:8px; }
 .ten button { border:2px solid var(--m); background:transparent; color:var(--m); border-radius:12px; padding:14px 0; font-weight:600; transition:transform .15s; }
+.ten button { grid-column:span 2; } .ten button:nth-child(n+4) { grid-column:span 3; }
 .ten button[aria-pressed=true] { background:var(--m); color:#fff; transform:translateY(-3px); }
 .tuan { margin:24px 0 0; padding:12px 16px; border-radius:12px; background:var(--den); color:var(--kem); font-weight:600; }
 .huong { margin:0 0 12px; font-size:15px; }
@@ -115,7 +116,7 @@ h2 { font-size:25px; color:var(--den); margin:28px 0 12px; }
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSffjWSXMiOsBs1_ianR70_Gq_0lmHT6E_L4uQdG9BLkzBLOuw/formResponse';
 const O_TEN = 'entry.1595494653', O_TUAN = 'entry.1441575268';
 const O_NGAY = [1646273254, 1065960899, 796308966, 1371675422, 1720689855, 1917200331, 1203343946];
-const NGUOI = { 'Đức': '#7b2228', 'Thuận': '#a35f1c', 'Huy': '#2f5a7e', 'Sơn': '#44702f' };
+const NGUOI = { 'Đức': '#7b2228', 'Thuận': '#a35f1c', 'Huy': '#2f5a7e', 'Sơn': '#44702f', 'Minh Ngọc': '#8a3f86' };
 const NGAY = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ nhật'];
 const BUOI = [['Sáng', 7, 12], ['Chiều', 12, 17], ['Tối', 17, 22], ['Cả ngày', 7, 22]];
 const $ = (id) => document.getElementById(id);
